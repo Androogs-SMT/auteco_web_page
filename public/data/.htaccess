@@ -1,0 +1,15 @@
+# Carpeta de overrides del panel (/data/motos.json la crea el API en el servidor).
+# Es la ÚNICA carpeta que no debe subirse en los despliegues: su contenido es
+# estado del servidor. Aquí solo viaja este .htaccess.
+Options -Indexes
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.tmp$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "\.tmp$">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

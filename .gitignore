@@ -1,3 +1,17 @@
 node_modules
 dist
+dist.zip
 .DS_Store
+
+# Credenciales y datos internos del panel /actualizaciones
+public/api/config.local.php
+public/api/data/*
+!public/api/data/.htaccess
+
+# Los overrides de precios solo viven en el servidor (los crea el API).
+# Así ningún build pisa data/motos.json al subir dist/.
+public/data/*
+!public/data/.htaccess
+
+# Respaldos de precios descargados del sitio
+backups/

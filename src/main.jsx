@@ -11,7 +11,11 @@ import '@fontsource/archivo/800.css'
 import '@fontsource/archivo/900.css'
 import './styles/global.css'
 import App from './App.jsx'
+import { cargarActualizaciones } from './data/actualizaciones.js'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>
-)
+// Fusiona los overrides guardados por el panel antes de pintar el sitio.
+cargarActualizaciones().finally(() => {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>
+  )
+})

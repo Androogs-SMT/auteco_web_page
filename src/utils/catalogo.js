@@ -10,13 +10,16 @@ Object.keys(archivos).sort().forEach((ruta) => {
 export const fotosDe = (m) => FOTOS[m.slug] || []
 
 export const pesos = (n) => (n == null ? 'Consulta el precio' : '$' + n.toLocaleString('es-CO'))
-export const finalDe = (v) => (v.precio ? v.precio - (v.bono || 0) : null)
-/** Versión más económica (precio con bono). */
+/** Precio al público: lista menos descuento (%) y bono ($). */
+export const finalDe = (v) => (v.precio == null ? null : Math.max(0, Math.round(v.precio * (1 - (v.descuento || 0) / 100)) - (v.bono || 0)))
+/** Versión más económica (precio con bono y descuento). */
 export const baseDe = (m) => [...m.versiones].sort((a, b) => (finalDe(a) ?? 9e12) - (finalDe(b) ?? 9e12))[0]
 export const desdeDe = (m) => finalDe(baseDe(m))
 export const mejorBono = (m) => Math.max(0, ...m.versiones.map((v) => v.bono || 0))
-export const tienePromo = (m) => mejorBono(m) > 0 || m.versiones.some((v) => v.promo)
+export const mejorDescuento = (m) => Math.max(0, ...m.versiones.map((v) => v.descuento || 0))
+export const tienePromo = (m) => mejorBono(m) > 0 || mejorDescuento(m) > 0 || m.versiones.some((v) => v.promo)
 export const promoDe = (m) => m.versiones.find((v) => v.promo)?.promo
+export const promosDe = (m) => ({ bono: mejorBono(m), descuento: mejorDescuento(m) })
 
 export const getMoto = (s) => MOTOS.find((m) => m.slug === s)
 export const getMarca = (id) => MARCAS.find((m) => m.id === id)
@@ -34,4 +37,4 @@ export const BANNERS = [
   { slug: 'kymco-agility-fusion', titulo: 'Agility Fusion con bono', texto: 'Automática práctica y moderna, con bono de descuento este mes.' },
   { slug: 'zontes-200-u1', titulo: 'Zontes 200 U1', texto: 'Tecnología premium en 200 cc. Te regalamos SOAT y matrícula.' },
 ]
-export const DESTACADAS = ['tvs-raider-125', 'victory-mrx-125', 'tvs-ntorq-125', 'victory-bet-abs', 'tvs-apache-160-fi-ng', 'victory-advance-r-125', 'tvs-sport-100-els', 'victory-switch-125']
+export const DESTACADAS = ['tvs-raider-125', 'victory-mrx-125', 'tvs-ntorq-125', 'victory-bet-abs', 'tvs-apache-160-fi-ng', 'victory-advance-r-125', 'tvs-sport-100-els']

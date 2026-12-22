@@ -34,6 +34,7 @@ El sitio usa rutas SPA. Ya vienen las reglas de reescritura para el hosting:
 | `/posventa` | Taller, repuestos y garantía |
 | `/sedes` | Puntos de venta en el Valle |
 | `/contacto` | Canales y formulario |
+| `/actualizaciones` | Panel interno de precios y promociones (enlace discreto en el pie) |
 
 Todos los formularios abren WhatsApp con el mensaje armado e incluyen la autorización de datos (Ley 1581 de 2012). No se guarda información en ningún servidor.
 
@@ -47,7 +48,28 @@ Todos los formularios abren WhatsApp con el mensaje armado e incluyen la autoriz
 | Colores, tipografía y estilos | `src/styles/global.css` (variables en `:root`) |
 | Logo | `src/components/Logo.jsx`: pon el logo oficial en `public/brand/logo.svg` y cambia `USAR_LOGO_OFICIAL = true` |
 
-Precios: `precio` es el valor de lista del modelo 2027 y `bono` es el descuento. El precio mostrado es `precio - bono`. Si no hay bono, usa `bono: 0`. Para beneficios que no son dinero (p. ej. Zontes "SOAT + matrícula"), usa `promo: 'texto'`.
+Precios: `precio` es el valor de lista del modelo 2027, `bono` es el descuento en pesos y `descuento` un porcentaje adicional (0–100, opcional). El precio mostrado es `precio·(1 − descuento/100) − bono`. Si no hay bono, usa `bono: 0`. Para beneficios que no son dinero (p. ej. Zontes "SOAT + matrícula"), usa `promo: 'texto'`.
+
+## Panel interno `/actualizaciones`
+
+Permite editar nombre de modelo, precio, bono ($) y descuento (%) por versión sin recompilar. Los cambios se guardan en `data/motos.json` (overrides que el sitio fusiona sobre el catálogo base al cargar) y se ven al instante en tarjetas, fichas, comparador y simulador.
+
+- **Backend:** `public/api/index.php` (PHP; se copia a `dist/` con el build). Acciones `session`, `login`, `logout`, `guardar` y `restablecer`. Requiere **PHP 7.3+** (compatible con versiones anteriores en la cookie de sesión). Sesión con cookie `HttpOnly` + `SameSite=Lax` (+ `Secure` en HTTPS), token CSRF en `X-CSRF-Token` y límite de 5 intentos / 15 min por IP.
+- **Credenciales:** variable de entorno `ADMIN_USER` + `ADMIN_HASH` (recomendado) o `public/api/config.local.php` (en `.gitignore`). Genera el hash abriendo `/api/hash.php?clave=TU_CONTRASEÑA` en el servidor, pega la línea en `config.local.php` junto a `ADMIN_USER` y **borra `hash.php` después**.
+- **Permisos:** Apache/PHP debe poder crear y escribir `data/` y `api/data/` dentro del sitio (755/644 habituales en cPanel).
+- **Prueba local (requiere PHP instalado):** `npm run build && php -S localhost:8000 -t dist server.php` → http://localhost:8000 — `server.php` emula el rewrite del SPA y no se despliega.
+
+### Desplegar sin perder los cambios del panel
+
+Los overrides del panel (`data/motos.json`) **solo existen en el servidor**: el build no los incluye, así que subir `dist/` no los toca. Para que eso se mantenga:
+
+1. Opcional pero recomendado — respaldo antes de subir:
+   `npm run respaldo:precios -- https://tudominio.com` (guarda copia en `backups/`)
+2. `npm run build`
+3. Sube `dist/` por FTP en modo normal ("sobrescribir si es distinto"). **Nunca uses modo espejo/sincronizar con borrado**: ese modo eliminaría `data/` del servidor.
+4. La carpeta `data/` del servidor es estado vivo — no la subas, no la borres, no la reemplaces. Si algún día se pierde, sube el último `backups/motos-*.json` como `data/motos.json`.
+
+Nota: los overrides de versiones van por **índice** (0, 1, 2…). Si reordenas o eliminas versiones de un modelo en `src/data/catalogo.js`, revisa `data/motos.json` en el servidor.
 
 ## Cómo agregar las fotos que faltan
 
@@ -87,9 +109,8 @@ Esta carpeta no forma parte del build.
   - Apache RTR 160 4V Racing Duo Tono
   - King Deluxe Pasajero
   - Colores de la MRX 125
-  - Foto de la Switch 125
-- [ ] Promoción Zontes 200 U1 (SOAT + matrícula): confirmar condiciones.
+- [ ] Beneficios activos "SOAT + matrícula": Zontes 200 U1, X1 FI y Agility Fusion (ambas versiones). Confirmar condiciones comerciales.
 - [ ] Vigencia de precios: octubre de 2026 (`vigenciaPrecios` en `sitio.js`). Actualizar cada mes.
 - [ ] Texto de la política de tratamiento de datos: revisar con el área jurídica.
 
-Fuente de precios: lista "PRECIOS OCTUBRE BAJAJ AUTECO", hoja AUTECO 2027 (64 referencias, 35 modelos).
+Fuente de precios: lista "PRECIOS OCTUBRE BAJAJ AUTECO", hoja AUTECO 2027 (64 referencias, 32 modelos).

@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="wrap ft__legal">
         <p>© {new Date().getFullYear()} {SITIO.empresa} Todos los derechos reservados. Sitio de concesionarios autorizados; no es el sitio oficial de Auteco.</p>
         <p>Precios de lista modelo 2027 vigentes, sujetos a cambio sin previo aviso. No incluyen SOAT, matrícula ni impuestos. Bonos sujetos a disponibilidad. Imágenes de referencia.</p>
-        <p><Link to="/contacto#datos">Política de tratamiento de datos personales (Ley 1581 de 2012)</Link></p>
+        <p><Link to="/contacto#datos">Política de tratamiento de datos personales (Ley 1581 de 2012)</Link> · <Link to="/actualizaciones">Actualizaciones</Link></p>
       </div>
     </footer>
   )

@@ -1,19 +1,25 @@
 import { Link } from 'react-router-dom'
 import MotoImagen from './MotoImagen.jsx'
 import Precio from './Precio.jsx'
-import { getMarca, getCategoria, baseDe, mejorBono, promoDe, pesos, num } from '../utils/catalogo.js'
+import { getMarca, getCategoria, baseDe, promosDe, promoDe, pesos, num } from '../utils/catalogo.js'
 import { IconArrow } from './Icons.jsx'
 
 export default function MotoCard({ moto, onCompare, comparing }) {
   const marca = getMarca(moto.marca)
   const v = baseDe(moto)
-  const bono = mejorBono(moto)
+  const { bono, descuento } = promosDe(moto)
   const promo = promoDe(moto)
   const r = moto.resumen
   return (
     <article className="card" style={{ '--b': marca.color }}>
       <Link to={`/moto/${moto.slug}`} className="card__img" aria-label={`Ver ${marca.nombre} ${moto.nombre}`}>
-        {(bono > 0 || promo) && <span className="ribbon">{bono > 0 ? `Bono ${pesos(bono)}` : `Gratis ${promo}`}</span>}
+        {(descuento > 0 || bono > 0 || promo) && (
+          <span className="ribbons">
+            {descuento > 0 && <span className="ribbon ribbon--static">−{descuento}%</span>}
+            {bono > 0 && <span className="ribbon ribbon--static ribbon--blue">Bono {pesos(bono)}</span>}
+            {!descuento && !bono && promo && <span className="ribbon ribbon--static">Gratis {promo}</span>}
+          </span>
+        )}
         <MotoImagen moto={moto} />
       </Link>
       <div className="card__body">

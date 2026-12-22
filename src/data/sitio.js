@@ -6,7 +6,7 @@ export const SITIO = {
   nombre: 'Auteco Valle',
   descriptor: 'Concesionarios autorizados Auteco',
   region: 'Valle del Cauca',
-  whatsapp: '573105582085',
+  whatsapp: '573105582308',
   telefono: '3105582308',
   telefonoLink: '+573105582308',
   email: '',

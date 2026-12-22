@@ -26,7 +26,7 @@ export const MARCAS = [
     "id": "victory",
     "nombre": "Victory",
     "color": "#d6141d",
-    "lema": "La marca colombiana de Auteco: MRX, Bet, Advance, Nitro, Switch y más para el día a día."
+    "lema": "La marca colombiana de Auteco: MRX, Bet, Advance, Nitro y más para el día a día."
   },
   {
     "id": "kymco",
@@ -1612,6 +1612,13 @@ export const MOTOS = [
         "precio": 12590000,
         "bono": 0,
         "promo": null
+      },
+      {
+        "nombre": "TK ABS",
+        "ref": "MRX ARIZONA TK ABS",
+        "precio": 12090000,
+        "bono": 0,
+        "promo": null
       }
     ],
     "resumen": {
@@ -1909,7 +1916,7 @@ export const MOTOS = [
         "ref": "X1 FI TK CBS",
         "precio": 7949000,
         "bono": 500000,
-        "promo": null
+        "promo": "SOAT + matrícula"
       }
     ],
     "resumen": {
@@ -2039,138 +2046,6 @@ export const MOTOS = [
     "fuente": "https://dismerca.com/referencias/victory-one-mp/"
   },
   {
-    "slug": "victory-combat-100",
-    "marca": "victory",
-    "nombre": "Combat 100",
-    "categoria": "urbanas",
-    "versiones": [
-      {
-        "nombre": "Combat 100",
-        "ref": "COMBAT 100",
-        "precio": 4390000,
-        "bono": 0,
-        "promo": null
-      }
-    ],
-    "resumen": {
-      "cc": "99,85",
-      "hp": "8",
-      "nm": "8",
-      "tanque": "15 L (3.96 gal)"
-    },
-    "colores": [
-      "Azul",
-      "Gris Piedra Negro Nebulosa",
-      "Negro Nebulosa Gris"
-    ],
-    "destacados": [
-      "Diseño robusto y asequible",
-      "Motor 4 tiempos monocilíndrico",
-      "Caja mecánica 4 velocidades",
-      "Suspensión telescópica delantera"
-    ],
-    "specs": {
-      "Motor": {
-        "Tipo de motor": "4 tiempos, monocilíndrico",
-        "Cilindraje": "99,85 cc",
-        "Potencia máxima": "8 HP @ 8000 rpm",
-        "Torque máximo": "8 Nm @ 6000 rpm",
-        "Diámetro × carrera": "54 x 43,6 mm",
-        "Relación de compresión": "9.4 : 1",
-        "Transmisión": "Mecánica 4 velocidades",
-        "Alimentación": "Carburador",
-        "Refrigeración": "Aire",
-        "Encendido": "CDI",
-        "Arranque": "Pedal",
-        "Combustible": "Gasolina corriente"
-      },
-      "Chasis": {
-        "Freno delantero": "Campana",
-        "Freno trasero": "Campana",
-        "Suspensión delantera": "Telescópica Hidráulica",
-        "Suspensión trasera": "Doble amortiguador",
-        "Llanta delantera": "2,50 -17",
-        "Llanta trasera": "3,00 - 17",
-        "Rines": "Radios",
-        "Posición de manejo": "Deportiva"
-      },
-      "Dimensiones": {
-        "Largo": "1950 mm",
-        "Ancho": "715 mm",
-        "Alto": "1050 mm",
-        "Distancia entre ejes": "1250 mm",
-        "Altura del sillín": "750 mm",
-        "Tanque": "15 L (3.96 gal)"
-      }
-    },
-    "fuente": "https://dismerca.com/referencias/victory-combat-100/"
-  },
-  {
-    "slug": "victory-bomber-125",
-    "marca": "victory",
-    "nombre": "Bomber 125",
-    "categoria": "urbanas",
-    "versiones": [
-      {
-        "nombre": "TK CBS",
-        "ref": "BOMBER 125 TK CBS",
-        "precio": 5999000,
-        "bono": 0,
-        "promo": null
-      }
-    ],
-    "resumen": {
-      "cc": "124",
-      "hp": "10,72",
-      "nm": "9",
-      "tanque": "2.64 gal (10L)",
-      "peso": "105"
-    },
-    "colores": [
-      "Negro Rojo"
-    ],
-    "destacados": [
-      "GPS Trakku instalado de fábrica",
-      "Económica en gasolina",
-      "Farola LED para mayor visibilidad",
-      "Resistente para trabajo diario"
-    ],
-    "specs": {
-      "Motor": {
-        "Tipo de motor": "4 tiempos, monocilíndrico",
-        "Cilindraje": "124 cc",
-        "Potencia máxima": "10,72 Hp @ 9000 rpm",
-        "Torque máximo": "9 Nm @ 7500 rpm",
-        "Diámetro × carrera": "56,5 x 49,5 mm",
-        "Transmisión": "Mecánica 5 velocidades",
-        "Alimentación": "CDI",
-        "Refrigeración": "Aire",
-        "Encendido": "CDI",
-        "Arranque": "Eléctrico y pedal",
-        "Combustible": "Gasolina corriente"
-      },
-      "Chasis": {
-        "Freno delantero": "Disco de 240mm",
-        "Freno trasero": "Tambor de 130mm",
-        "Suspensión delantera": "Telescópica, hidráulica",
-        "Suspensión trasera": "Doble amortiguador hidraulico",
-        "Llanta delantera": "2.50 - 18",
-        "Llanta trasera": "2.75 - 18",
-        "Rines": "Radios"
-      },
-      "Dimensiones": {
-        "Largo": "1940 mm",
-        "Ancho": "765 mm",
-        "Alto": "1025 mm",
-        "Distancia entre ejes": "1220 mm",
-        "Altura del sillín": "785 mm",
-        "Peso": "105 kg",
-        "Tanque": "2.64 gal (10L)"
-      }
-    },
-    "fuente": "https://dismerca.com/referencias/victory-bomber-125-tk/"
-  },
-  {
     "slug": "victory-nitro-125",
     "marca": "victory",
     "nombre": "Nitro 125 Facelift",
@@ -2245,80 +2120,6 @@ export const MOTOS = [
     "fuente": "https://dismerca.com/referencias/victory-nitro-125/"
   },
   {
-    "slug": "victory-switch-125",
-    "marca": "victory",
-    "nombre": "Switch 125",
-    "categoria": "urbanas",
-    "versiones": [
-      {
-        "nombre": "CBS",
-        "ref": "SWITCH 125 CBS",
-        "precio": 7899000,
-        "bono": 0,
-        "promo": null
-      },
-      {
-        "nombre": "TK CBS",
-        "ref": "SWITCH 125 TK CBS",
-        "precio": 8099000,
-        "bono": 0,
-        "promo": null
-      }
-    ],
-    "resumen": {
-      "cc": "124,8",
-      "hp": "10,7",
-      "nm": "10",
-      "tanque": "7.2 L (1.9 gal)",
-      "peso": "105"
-    },
-    "colores": [
-      "Negro-Naranja"
-    ],
-    "destacados": [
-      "Diseño compacto y ágil para ciudad",
-      "Fácil de controlar",
-      "Motor 4 tiempos SOHC",
-      "Transmisión mecánica 5 velocidades"
-    ],
-    "specs": {
-      "Motor": {
-        "Tipo de motor": "4 tiempos, Monocilíndrico SOHC",
-        "Cilindraje": "124,8 cc",
-        "Potencia máxima": "10.7 HP @ 9000 rpm",
-        "Torque máximo": "10 Nm @ 7000 rpm",
-        "Diámetro × carrera": "57,3 x 48,4 mm",
-        "Relación de compresión": "9,5 : 1",
-        "Transmisión": "Mecánica 5 velocidades",
-        "Alimentación": "Carburador",
-        "Refrigeración": "Aire",
-        "Encendido": "CDI",
-        "Arranque": "Eléctrico",
-        "Combustible": "Gasolina"
-      },
-      "Chasis": {
-        "Freno delantero": "Disco",
-        "Freno trasero": "Disco",
-        "Suspensión delantera": "Telescópica",
-        "Suspensión trasera": "Monoamortiguador",
-        "Llanta delantera": "120/70*12",
-        "Llanta trasera": "130/70*12",
-        "Rines": "Aspas de Aleación"
-      },
-      "Dimensiones": {
-        "Largo": "1790 mm",
-        "Ancho": "740 mm",
-        "Alto": "1000 mm",
-        "Distancia entre ejes": "1150 mm",
-        "Altura del sillín": "730 mm",
-        "Peso": "105 Kg",
-        "Tanque": "7.2 L (1.9 gal)"
-      }
-    },
-    "fuente": "https://dismerca.com/referencias/victory-switch-125/",
-    "nota": "Foto identificada visualmente; confírmala."
-  },
-  {
     "slug": "kymco-agility-fusion",
     "marca": "kymco",
     "nombre": "Agility Fusion",
@@ -2329,14 +2130,14 @@ export const MOTOS = [
         "ref": "AGILITY FUSION CBS",
         "precio": 9699000,
         "bono": 500000,
-        "promo": null
+        "promo": "SOAT + matrícula"
       },
       {
         "nombre": "TK CBS",
         "ref": "AGILITY FUSION TK CBS",
         "precio": 9899000,
         "bono": 0,
-        "promo": null
+        "promo": "SOAT + matrícula"
       }
     ],
     "resumen": {

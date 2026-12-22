@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "respaldo:precios": "node scripts/respaldo-motos.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.1.0",

@@ -1,0 +1,14 @@
+# Archivos internos del API: nunca servirlos por HTTP.
+# (El frontend solo ejecuta index.php; el acceso a *local.php, *.json y *.tmp
+# queda denegado, así como toda la carpeta data/ — ver data/.htaccess.)
+<IfModule mod_authz_core.c>
+  <FilesMatch "(local\.php$|\.json$|\.tmp$|\.lock$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(local\.php$|\.json$|\.tmp$|\.lock$)">
+    Order allow,deny
+    Deny from all
+  </FilesMatch>
+</IfModule>

@@ -31,8 +31,13 @@ export default function Moto() {
           <div className="pd__g">
             <div className="pd__gal">
               <div className="pd__stage">
-                {v.bono > 0 && <span className="ribbon">Bono {pesos(v.bono)}</span>}
-                {v.promo && <span className="ribbon">Gratis {v.promo}</span>}
+                {(v.descuento > 0 || v.bono > 0 || v.promo) && (
+                  <span className="ribbons">
+                    {v.descuento > 0 && <span className="ribbon ribbon--static">−{v.descuento}%</span>}
+                    {v.bono > 0 && <span className="ribbon ribbon--static ribbon--blue">Bono {pesos(v.bono)}</span>}
+                    {v.promo && <span className="ribbon ribbon--static">Gratis {v.promo}</span>}
+                  </span>
+                )}
                 <MotoImagen key={fi} moto={moto} i={fi} eager />
               </div>
               {fotos.length > 1 && <div className="pd__thumbs">{fotos.map((src, k) => <button key={src} className={k === fi ? 'is-on' : ''} onClick={() => setFi(k)} aria-label={`Foto ${k + 1}`}><img src={src} alt="" /></button>)}</div>}
@@ -46,16 +51,17 @@ export default function Moto() {
                   <span>Elige la versión</span>
                   {moto.versiones.map((x, k) => (
                     <button key={x.ref} role="radio" aria-checked={k === vi} className={k === vi ? 'is-on' : ''} onClick={() => setVi(k)}>
-                      <b>{x.nombre}</b><small>{pesos(finalDe(x))}{x.bono > 0 && <em> · bono {pesos(x.bono)}</em>}</small>
+                      <b>{x.nombre}</b><small>{pesos(finalDe(x))}{x.bono > 0 && <em> · bono {pesos(x.bono)}</em>}{x.descuento > 0 && <em> · −{x.descuento}%</em>}</small>
                     </button>
                   ))}
                 </div>
               )}
               <div className="pbox">
-                <div className="pbox__row"><span>Precio de lista 2027</span><b className={v.bono ? 'tach' : ''}>{pesos(v.precio)}</b></div>
+                <div className="pbox__row"><span>Precio de lista 2027</span><b className={v.bono || v.descuento ? 'tach' : ''}>{pesos(v.precio)}</b></div>
+                {v.descuento > 0 && <div className="pbox__row pbox__row--bono"><span><IconTag width="15" /> Descuento del {v.descuento} %</span><b>− {pesos(Math.round(v.precio * v.descuento / 100))}</b></div>}
                 {v.bono > 0 && <div className="pbox__row pbox__row--bono"><span><IconTag width="15" /> Bono de descuento</span><b>− {pesos(v.bono)}</b></div>}
                 {v.promo && <div className="pbox__row pbox__row--bono"><span><IconTag width="15" /> Beneficio</span><b>{v.promo} gratis</b></div>}
-                <div className="pbox__total"><span>Precio {v.bono ? 'con bono' : ''}</span><strong>{pesos(finalDe(v))}*</strong></div>
+                <div className="pbox__total"><span>Precio {v.bono || v.descuento ? 'con promociones' : ''}</span><strong>{pesos(finalDe(v))}*</strong></div>
                 <small>* No incluye SOAT, matrícula ni impuestos. Sujeto a cambios y disponibilidad.</small>
               </div>
               <div className="pd__ctas">
